@@ -1,4 +1,4 @@
-Add the following permissions:
+Add the following permissions for Android and iOS:
 
 AndroidManifest.xml
 
