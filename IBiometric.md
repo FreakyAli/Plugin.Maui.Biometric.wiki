@@ -11,18 +11,24 @@ The `IBiometric` interface defines methods for biometric authentication.
   - `authStrength`: (Optional) The strength of the biometric authentication. Defaults to `AuthenticatorStrength.Strong`.
 (This is only relevant on Android)
 - **Returns**: 
-  - A `Task<BiometricHwStatus>` representing the hardware status of biometric authentication.
+  - A `Task<BiometricHwStatus>` represents biometric authentication's hardware status.
 
 #### `Task<AuthenticationResponse> AuthenticateAsync(AuthenticationRequest request, CancellationToken token)`
 
 - **Description**: Asynchronously performs biometric authentication based on the provided `AuthenticationRequest`.
 - **Parameters**:
   - `request`: An `AuthenticationRequest` object specifying the authentication parameters.
-  - `token`: A `CancellationToken` is used for cancellation of the authentication process.
+  - `token`: A `CancellationToken` is used to cancel the authentication process.
 - **Returns**:
-  - A `Task<AuthenticationResponse>` representing the result of the authentication attempt.
+  - A `Task<AuthenticationResponse>` represents the authentication attempt's result.
 
-### Exmaple Usage:
+#### `Task<List<BiometricType>> GetEnrolledBiometricTypesAsync()`
+
+- **Description**: Asynchronously retrieves a list of enrolled biometric options available on this device. (This does not dictate what will be challenged to the user at the time of authentication)
+- **Returns**: 
+  - A `Task<List<BiometricType>>` which retrieves all the available enrolled authentication options.
+
+### Example Usage:
 
  ```csharp
    var biometricStatus = await biometricService.GetAuthenticationStatusAsync();
