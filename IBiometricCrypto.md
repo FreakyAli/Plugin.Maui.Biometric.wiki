@@ -1,0 +1,9 @@
+| Method           | Android Native Mapping                                  | iOS/macOS Native Mapping                                 | Notes / Platform Limitations                                      |
+|-----------------|---------------------------------------------------------|----------------------------------------------------------|------------------------------------------------------------------|
+| `EncryptAsync`   | `Cipher` wrapped in `BiometricPrompt.CryptoObject`     | `SecKeyCreateEncryptedData` (Secure Enclave / Keychain) | Works for symmetric or asymmetric keys; platform-specific defaults used |
+| `DecryptAsync`   | `Cipher` wrapped in `BiometricPrompt.CryptoObject`     | `SecKeyCreateDecryptedData` (Secure Enclave / Keychain) | Must match encryption algorithm and key type                      |
+| `SignAsync`      | `Signature` wrapped in `BiometricPrompt.CryptoObject`  | `SecKeyCreateSignature` (Secure Enclave / Keychain)     | Supports signing with EC or RSA keys                               |
+| `VerifyAsync`    | `Signature` wrapped in `BiometricPrompt.CryptoObject`  | `SecKeyVerifySignature` (Secure Enclave / Keychain)     | Verifies data against signature                                     |
+| `MacAsync`       | `Mac` wrapped in `BiometricPrompt.CryptoObject`        | Not supported directly; fallback returns failure        | iOS/macOS requires software fallback (HMAC)                        |
+| `DeleteKeyAsync` | Delete from Android Keystore / StrongBox               | Delete from Keychain / Secure Enclave                   | Removes key to allow key rotation or cleanup                        |
+| `KeyExistsAsync` | Check in Android Keystore / StrongBox                  | Check in Keychain / Secure Enclave                      | Returns boolean if key exists                                       |
